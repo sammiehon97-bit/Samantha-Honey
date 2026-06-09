@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samantha Honey</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: black;
+  color: white;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Cyber Cow Background */
+body::before {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(circle at 30% 40%, #ff00aa 8%, transparent 9%),
+    radial-gradient(circle at 70% 70%, #ff00aa 10%, transparent 11%),
+    radial-gradient(circle at 50% 20%, #ff00aa 6%, transparent 7%);
+  animation: bgMove 30s linear infinite;
+  opacity: 0.15;
+  z-index: -2;
+}
+
+@keyframes bgMove {
+  from { transform: translate(0,0); }
+  to { transform: translate(-300px,-300px); }
+}
+
+header {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(to right, #ff008c, #8000ff);
+  font-family: 'Orbitron', sans-serif;
+}
+
+h1 {
+  font-size: 3em;
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 20px;
+  background: rgba(255,0,140,0.2);
+  backdrop-filter: blur(15px);
+}
+
+nav a {
+  color: #ff66cc;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section {
+  padding: 60px 20px;
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+}
+
+.glass {
+  background: rgba(255, 0, 140, 0.1);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255,0,140,0.4);
+  border-radius: 25px;
+  padding: 40px;
+}
+
+/* Shop */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.product {
+  background: rgba(0,0,0,0.8);
+  border: 1px solid hotpink;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px hotpink;
+}
+
+button {
+  background: linear-gradient(to right, hotpink, purple);
+  border: none;
+  padding: 12px 20px;
+  color: white;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.cart {
+  margin-top: 40px;
+  background: rgba(255,0,140,0.1);
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid hotpink;
+}
+
+/* Sparkle Cursor */
+.sparkle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: hotpink;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 15px hotpink;
+  z-index: 9999;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  color: hotpink;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0.7; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+footer {
+  text-align: center;
+  padding: 40px;
+  background: black;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Samantha Honey 💗🐄</h1>
+  <p>Cybercow Latex MILF • Pole • Power • Pink Revolution</p>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#shop">Shop</a>
+  <a href="https://linktr.ee/samanthahoney" target="_blank">All My Links</a>
+</nav>
+
+<section id="about">
+  <div class="glass">
+    <h2>About Me</h2>
+    <p>
+      Latex shine. Cow print chaos. Garden witch by day,
+      cybercow dominatrix by night.
+    </p>
+    <p>
+      I love pink, plants, cosplay, and unapologetic power.
+      Pleasure, politics, and pasture energy.
+    </p>
+  </div>
+</section>
+
+<section id="shop">
+  <h2>Cyber Pasture Shop 🛍</h2>
+
+  <div class="shop-grid">
+    <div class="product">
+      <h3>Cow Print Merch</h3>
+      <p>$30</p>
+      <button onclick="addToCart('Cow Print Merch', 30)">Add</button>
+    </div>
+
+    <div class="product">
+      <h3>Exclusive Digital Content</h3>
+      <p>$65</p>
+      <button onclick="addToCart('Exclusive Digital Content', 65)">Add</button>
+    </div>
+
+    <div class="product">
+      <h3>Premium Personal Items</h3>
+      <p>$75</p>
+      <button onclick="addToCart('Premium Personal Items', 75)">Add</button>
+    </div>
+  </div>
+
+  <div class="cart">
+    <h3>Your Cart</h3>
+    <ul id="cart-items"></ul>
+    <p><strong>Total: $<span id="total">0</span></strong></p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Samantha Honey
+</footer>
+
+<script>
+let total = 0;
+
+function addToCart(name, price) {
+  const li = document.createElement("li");
+  li.textContent = name + " - $" + price;
+  document.getElementById("cart-items").appendChild(li);
+  total += price;
+  document.getElementById("total").textContent = total;
+}
+
+/* Sparkle Cursor */
+document.addEventListener("mousemove", function(e) {
+  const sparkle = document.createElement("div");
+  sparkle.className = "sparkle";
+  sparkle.style.left = e.pageX + "px";
+  sparkle.style.top = e.pageY + "px";
+  document.body.appendChild(sparkle);
+  setTimeout(() => sparkle.remove(), 500);
+});
+
+/* Floating Hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 800);
+</script>
+
+</body>
+</html>
